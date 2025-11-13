@@ -1,0 +1,480 @@
+[
+    {
+        "id": "836dc62c24aa1310",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f0base",
+        "type": "ui-base",
+        "name": "Base"
+    },
+    {
+        "id": "f0page",
+        "type": "ui-page",
+        "name": "Vitals",
+        "ui": "f0base",
+        "icon": "activity",
+        "layout": "grid",
+        "theme": "theme-light"
+    },
+    {
+        "id": "grp_overview",
+        "type": "ui-group",
+        "name": "Tổng quan",
+        "page": "f0page",
+        "width": 12
+    },
+    {
+        "id": "grp_trend",
+        "type": "ui-group",
+        "name": "Xu hướng",
+        "page": "f0page",
+        "width": 12
+    },
+    {
+        "id": "grp_alert",
+        "type": "ui-group",
+        "name": "Cảnh báo",
+        "page": "f0page",
+        "width": 12
+    },
+    {
+        "id": "grp_settings",
+        "type": "ui-group",
+        "name": "Ngưỡng (có thể chỉnh)",
+        "page": "f0page",
+        "width": 12
+    },
+    {
+        "id": "in_sys",
+        "type": "firebase in",
+        "name": "BP Systolic",
+        "path": "/patient/1/bp/systolic",
+        "subscribe": "value",
+        "database": "fb_cfg"
+    },
+    {
+        "id": "in_dia",
+        "type": "firebase in",
+        "name": "BP Diastolic",
+        "path": "/patient/1/bp/diastolic",
+        "subscribe": "value",
+        "database": "fb_cfg"
+    },
+    {
+        "id": "in_hr",
+        "type": "firebase in",
+        "name": "Heart Rate",
+        "path": "/patient/1/hr",
+        "subscribe": "value",
+        "database": "fb_cfg"
+    },
+    {
+        "id": "ui_sys_warn",
+        "type": "ui-number",
+        "name": "SYS warn ≥",
+        "group": "grp_settings",
+        "min": 100,
+        "max": 180,
+        "step": 1,
+        "payloadType": "number",
+        "topic": "sys_warn_hi"
+    },
+    {
+        "id": "ui_sys_alarm",
+        "type": "ui-number",
+        "name": "SYS alarm ≥",
+        "group": "grp_settings",
+        "min": 120,
+        "max": 200,
+        "step": 1,
+        "payloadType": "number",
+        "topic": "sys_alarm_hi"
+    },
+    {
+        "id": "ui_dia_warn",
+        "type": "ui-number",
+        "name": "DIA warn ≥",
+        "group": "grp_settings",
+        "min": 70,
+        "max": 120,
+        "step": 1,
+        "payloadType": "number",
+        "topic": "dia_warn_hi"
+    },
+    {
+        "id": "ui_dia_alarm",
+        "type": "ui-number",
+        "name": "DIA alarm ≥",
+        "group": "grp_settings",
+        "min": 80,
+        "max": 130,
+        "step": 1,
+        "payloadType": "number",
+        "topic": "dia_alarm_hi"
+    },
+    {
+        "id": "ui_hr_warn",
+        "type": "ui-number",
+        "name": "HR warn ≥",
+        "group": "grp_settings",
+        "min": 70,
+        "max": 150,
+        "step": 1,
+        "payloadType": "number",
+        "topic": "hr_warn_hi"
+    },
+    {
+        "id": "ui_hr_alarm",
+        "type": "ui-number",
+        "name": "HR alarm ≥",
+        "group": "grp_settings",
+        "min": 90,
+        "max": 200,
+        "step": 1,
+        "payloadType": "number",
+        "topic": "hr_alarm_hi"
+    },
+    {
+        "id": "w1",
+        "type": "link",
+        "from": "in_sys",
+        "to": "fn_num_sys"
+    },
+    {
+        "id": "w2",
+        "type": "link",
+        "from": "in_dia",
+        "to": "fn_num_dia"
+    },
+    {
+        "id": "w3",
+        "type": "link",
+        "from": "in_hr",
+        "to": "fn_num_hr"
+    },
+    {
+        "id": "w4",
+        "type": "link",
+        "from": "fn_num_sys",
+        "to": "fn_state_bp"
+    },
+    {
+        "id": "w5",
+        "type": "link",
+        "from": "fn_num_dia",
+        "to": "fn_state_bp"
+    },
+    {
+        "id": "w6",
+        "type": "link",
+        "from": "fn_num_hr",
+        "to": "fn_state_hr"
+    },
+    {
+        "id": "w7",
+        "type": "link",
+        "from": "fn_state_bp:2",
+        "to": "ui_sys"
+    },
+    {
+        "id": "w8",
+        "type": "link",
+        "from": "fn_state_bp:2",
+        "to": "ui_dia"
+    },
+    {
+        "id": "w9",
+        "type": "link",
+        "from": "fn_state_bp:2",
+        "to": "ui_chart_bp"
+    },
+    {
+        "id": "w10",
+        "type": "link",
+        "from": "fn_state_hr:2",
+        "to": "ui_hr"
+    },
+    {
+        "id": "w11",
+        "type": "link",
+        "from": "fn_state_hr:2",
+        "to": "ui_chart_hr"
+    },
+    {
+        "id": "w12",
+        "type": "link",
+        "from": "fn_state_bp:1",
+        "to": "rbe_state"
+    },
+    {
+        "id": "w13",
+        "type": "link",
+        "from": "fn_state_hr:1",
+        "to": "rbe_state"
+    },
+    {
+        "id": "w14",
+        "type": "link",
+        "from": "rbe_state",
+        "to": "note_map"
+    },
+    {
+        "id": "w15",
+        "type": "link",
+        "from": "note_map",
+        "to": "ui_note"
+    },
+    {
+        "id": "w16",
+        "type": "link",
+        "from": "note_map",
+        "to": "ui_last"
+    },
+    {
+        "id": "w20",
+        "type": "link",
+        "from": "ui_sys_warn",
+        "to": "fn_store_thresh"
+    },
+    {
+        "id": "w21",
+        "type": "link",
+        "from": "ui_sys_alarm",
+        "to": "fn_store_thresh"
+    },
+    {
+        "id": "w22",
+        "type": "link",
+        "from": "ui_dia_warn",
+        "to": "fn_store_thresh"
+    },
+    {
+        "id": "w23",
+        "type": "link",
+        "from": "ui_dia_alarm",
+        "to": "fn_store_thresh"
+    },
+    {
+        "id": "w24",
+        "type": "link",
+        "from": "ui_hr_warn",
+        "to": "fn_store_thresh"
+    },
+    {
+        "id": "w25",
+        "type": "link",
+        "from": "ui_hr_alarm",
+        "to": "fn_store_thresh"
+    },
+    {
+        "id": "fb_cfg",
+        "type": "firebase",
+        "name": "Firebase RTDB (Điền databaseURL + Service Account)",
+        "databaseURL": "https://<your-project-id>.asia-southeast1.firebasedatabase.app"
+    },
+    {
+        "id": "fn_num_sys",
+        "type": "function",
+        "z": "836dc62c24aa1310",
+        "name": "toNumber SYS",
+        "func": "msg.payload = Number(msg.payload);\nmsg.topic = 'SYS';\nreturn msg;",
+        "outputs": 1,
+        "x": 380,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn_num_dia",
+        "type": "function",
+        "z": "836dc62c24aa1310",
+        "name": "toNumber DIA",
+        "func": "msg.payload = Number(msg.payload);\nmsg.topic = 'DIA';\nreturn msg;",
+        "outputs": 1,
+        "x": 380,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn_num_hr",
+        "type": "function",
+        "z": "836dc62c24aa1310",
+        "name": "toNumber HR",
+        "func": "msg.payload = Number(msg.payload);\nmsg.topic = 'HR';\nreturn msg;",
+        "outputs": 1,
+        "x": 380,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn_state_bp",
+        "type": "function",
+        "z": "836dc62c24aa1310",
+        "name": "BP state (WARN/ALARM + hysteresis)",
+        "func": "// Input: SYS or DIA single values\n// Thresholds from flow context: sys_warn_hi, sys_alarm_hi, dia_warn_hi, dia_alarm_hi\n// Hysteresis: clear at (warn_hi - 5), (alarm_hi - 5)\nconst v = Number(msg.payload);\nconst t = msg.topic; // 'SYS' or 'DIA'\n\nconst sys_warn_hi = flow.get('sys_warn_hi') ?? 140;\nconst sys_alarm_hi = flow.get('sys_alarm_hi') ?? 160;\nconst dia_warn_hi = flow.get('dia_warn_hi') ?? 90;\nconst dia_alarm_hi = flow.get('dia_alarm_hi') ?? 100;\n\nlet key = 'state_'+t;\nlet state = flow.get(key) || 'NORMAL';\nlet next = state;\n\nfunction evalState(val, warn_hi, alarm_hi){\n    if(state==='NORMAL'){\n        if(val>=alarm_hi) return 'ALARM';\n        if(val>=warn_hi)  return 'WARN';\n        return 'NORMAL';\n    }\n    if(state==='WARN'){\n        if(val>=alarm_hi) return 'ALARM';\n        if(val<=warn_hi-5) return 'NORMAL'; // hysteresis down 5\n        return 'WARN';\n    }\n    if(state==='ALARM'){\n        if(val<=alarm_hi-5) return (val>=warn_hi? 'WARN':'NORMAL');\n        return 'ALARM';\n    }\n}\n\nif(t==='SYS') next = evalState(v, sys_warn_hi, sys_alarm_hi);\nif(t==='DIA') next = evalState(v, dia_warn_hi, dia_alarm_hi);\n\nflow.set(key, next);\n\nlet changed = (next!==state);\n// out[0]: only when state changes → for notifications\n// out[1]: pass-through value for gauges/charts\nreturn [ changed ? {payload:{value:v,topic:t,from:state,to:next,ts:Date.now()}} : null,\n         {payload:v, topic:t, state:next, ts:Date.now()} ];\n",
+        "outputs": 2,
+        "x": 450,
+        "y": 360,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "fn_state_hr",
+        "type": "function",
+        "z": "836dc62c24aa1310",
+        "name": "HR state (WARN/ALARM + hysteresis)",
+        "func": "// HR thresholds from flow: hr_warn_hi (100), hr_alarm_hi (120)\nconst v = Number(msg.payload);\nconst warn_hi = flow.get('hr_warn_hi') ?? 100;\nconst alarm_hi = flow.get('hr_alarm_hi') ?? 120;\nlet state = flow.get('state_HR') || 'NORMAL';\nlet next = state;\n\nfunction evalState(val){\n    if(state==='NORMAL'){\n        if(val>=alarm_hi) return 'ALARM';\n        if(val>=warn_hi)  return 'WARN';\n        return 'NORMAL';\n    }\n    if(state==='WARN'){\n        if(val>=alarm_hi) return 'ALARM';\n        if(val<=warn_hi-5) return 'NORMAL';\n        return 'WARN';\n    }\n    if(state==='ALARM'){\n        if(val<=alarm_hi-5) return (val>=warn_hi? 'WARN':'NORMAL');\n        return 'ALARM';\n    }\n}\n\nnext = evalState(v);\nflow.set('state_HR', next);\nlet changed = (next!==state);\nreturn [ changed ? {payload:{value:v,topic:'HR',from:state,to:next,ts:Date.now()}} : null,\n         {payload:v, topic:'HR', state:next, ts:Date.now()} ];\n",
+        "outputs": 2,
+        "x": 450,
+        "y": 320,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "ui_sys",
+        "type": "ui-gauge",
+        "z": "836dc62c24aa1310",
+        "name": "SYS (mmHg)",
+        "group": "grp_overview",
+        "min": 80,
+        "max": 200,
+        "x": 750,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_dia",
+        "type": "ui-gauge",
+        "z": "836dc62c24aa1310",
+        "name": "DIA (mmHg)",
+        "group": "grp_overview",
+        "min": 50,
+        "max": 130,
+        "x": 750,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_hr",
+        "type": "ui-gauge",
+        "z": "836dc62c24aa1310",
+        "name": "HR (bpm)",
+        "group": "grp_overview",
+        "min": 40,
+        "max": 180,
+        "x": 740,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_chart_bp",
+        "type": "ui-chart",
+        "z": "836dc62c24aa1310",
+        "group": "grp_trend",
+        "name": "Huyết áp theo thời gian",
+        "chartType": "line",
+        "width": 12,
+        "height": 7,
+        "x": 790,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_chart_hr",
+        "type": "ui-chart",
+        "z": "836dc62c24aa1310",
+        "group": "grp_trend",
+        "name": "Nhịp tim theo thời gian",
+        "chartType": "line",
+        "width": 12,
+        "height": 5,
+        "x": 780,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_note",
+        "type": "ui-notification",
+        "z": "836dc62c24aa1310",
+        "position": "top-right",
+        "outputs": 1,
+        "name": "Toast Cảnh báo",
+        "x": 760,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_last",
+        "type": "ui-text",
+        "z": "836dc62c24aa1310",
+        "group": "grp_alert",
+        "name": "Trạng thái gần nhất",
+        "x": 770,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "fn_store_thresh",
+        "type": "function",
+        "z": "836dc62c24aa1310",
+        "name": "Lưu ngưỡng vào flow context",
+        "func": "flow.set(msg.topic, Number(msg.payload));\nmsg.payload = `Đã đặt ${msg.topic} = ${msg.payload}`;\nreturn msg;",
+        "outputs": 1,
+        "x": 420,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "rbe_state",
+        "type": "rbe",
+        "z": "836dc62c24aa1310",
+        "name": "Chỉ báo khi đổi trạng thái",
+        "func": "rbe",
+        "x": 610,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "note_map",
+        "type": "function",
+        "z": "836dc62c24aa1310",
+        "name": "Format thông báo",
+        "func": "const p = msg.payload;\nconst text = `[${new Date(p.ts).toLocaleString()}] ${p.topic}: ${p.from} → ${p.to} (giá trị: ${p.value})`;\nmsg.payload = text;\nreturn msg;",
+        "outputs": 1,
+        "x": 390,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    }
+]
